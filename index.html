@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhaansu To-Do & Diary App</title>
+    <style>
+        /* CSS - Powerful & Premium Design */
+        :root {
+            --primary-color: #1B5E20;
+            --secondary-color: #2E7D32;
+            --accent-color: #FFF9C4;
+            --text-dark: #212121;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #F4F6F8;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--primary-color);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav h1 {
+            color: var(--text-light);
+            font-size: 24px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #1B5E20 0%, #4CAF50 100%);
+            color: var(--text-light);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+        }
+
+        .feature-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #FFFFFF;
+            padding: 40px 20px;
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            opacity: 0; /* For JS Animation */
+            transform: translateY(50px); /* For JS Animation */
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            margin: 20px 0 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Privacy Policy Section */
+        .privacy {
+            background-color: #FFFFFF;
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+        }
+
+        .privacy h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .privacy h3 {
+            margin-top: 20px;
+            color: var(--secondary-color);
+        }
+
+        .privacy p, .privacy ul {
+            line-height: 1.6;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .privacy ul {
+            margin-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 15px; }
+            nav ul { margin-top: 15px; }
+            .hero h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>📒 Dhaansu App</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h2>Your Ultimate To-Do & Diary App</h2>
+        <p>Manage tasks with Voice Alarms, write scripts in a Real Diary, and use the Floating Bubble for video recording. 100% Offline & Secure.</p>
+        <a href="#" class="btn">Download on App Store</a>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Powerful Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h1 style="font-size: 3rem;">⏰</h1>
+                <h3>Voice Alarm</h3>
+                <p>Never miss a task. Our background alarm speaks your task out loud until you stop it.</p>
+            </div>
+            <div class="feature-card">
+                <h1 style="font-size: 3rem;">📒</h1>
+                <h3>Real Diary (Kapi)</h3>
+                <p>Experience writing on yellow pages with blue lines. Perfect for poems, stories, and scripts.</p>
+            </div>
+            <div class="feature-card">
+                <h1 style="font-size: 3rem;">🫧</h1>
+                <h3>Floating Bubble</h3>
+                <p>Read your scripts while recording videos. The floating teleprompter stays on top of any app.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section id="privacy" class="privacy">
+        <h2>Privacy Policy</h2>
+        <p><strong>Effective Date:</strong> 03 June 2026</p>
+        
+        <h3>1. Introduction</h3>
+        <p>Welcome to "To-Do List: Alarm & Diary". We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how our app handles your information.</p>
+
+        <h3>2. Data Collection & Storage (100% Offline)</h3>
+        <p>Our app is designed with Bank-Grade Privacy. <strong>We DO NOT collect, store, or transmit any of your personal data to any external servers.</strong> All your tasks, diaries, and notes are stored locally on your device using an offline SQLite Database. If you uninstall the app, your data is permanently deleted from your device.</p>
+
+        <h3>3. Permissions We Request</h3>
+        <ul>
+            <li><strong>Post Notifications & Exact Alarm:</strong> Required to trigger the Voice Alarm exactly at the time you set.</li>
+            <li><strong>System Alert Window (Draw Over Other Apps):</strong> Required exclusively for the "Floating Bubble" feature, allowing you to read your scripts while using other apps (like camera or video editors).</li>
+            <li><strong>Foreground Service:</strong> Required to keep the alarm ringing until you manually stop it.</li>
+        </ul>
+
+        <h3>4. Third-Party Services</h3>
+        <p>We do not use any third-party trackers, analytics, or data-harvesting SDKs. Your data remains 100% yours.</p>
+
+        <h3>5. Contact Us</h3>
+        <p>If you have any questions about this Privacy Policy, please contact us at: support@dhaansuapp.com</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Dhaansu Apps (Katihar, Bihar). All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript - Scroll Animations -->
+    <script>
+        // JS logic to animate feature cards when they scroll into view
+        document.addEventListener("DOMContentLoaded", function() {
+            const cards = document.querySelectorAll('.feature-card');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.2 // Trigger when 20% of the card is visible
+            });
+
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
